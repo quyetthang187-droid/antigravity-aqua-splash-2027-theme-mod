@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 38" fill="none">
+  <defs>
+    <linearGradient id="aqLightWave" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.18"/>
+      <stop offset="35%" stop-color="#0891B2" stop-opacity="0.88"/>
+      <stop offset="70%" stop-color="#0D9488" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#85CED1" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="aqLightDrop" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#85CED1"/>
+      <stop offset="50%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <path d="M 5 28 C 28 12, 54 11, 78 21 C 94 27, 112 24, 127 16" stroke="url(#aqLightWave)" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M 16 32 C 40 19, 64 17, 86 25 C 100 30, 113 28, 123 22" stroke="#0891B2" stroke-width="0.9" stroke-dasharray="3.5 3" opacity="0.52"/>
+  <path d="M 96 7.5 C 96 7.5 101 13.5 101 16.8 A 5 5 0 1 1 91 16.8 C 91 13.5 96 7.5 96 7.5 Z" fill="url(#aqLightDrop)" opacity="0.92"/>
+  <circle cx="94.4" cy="15.2" r="1.2" fill="#F0FDFA"/>
+  <circle cx="84" cy="14" r="2.1" fill="none" stroke="#0D9488" stroke-width="1.1" opacity="0.8"/>
+  <circle cx="107" cy="12" r="1.5" fill="none" stroke="#0891B2" stroke-width="1" opacity="0.75"/>
+  <path d="M 22 23 L 23.3 19.6 L 26.7 18.3 L 23.3 17 L 22 13.6 L 20.7 17 L 17.3 18.3 L 20.7 19.6 Z" fill="#0D9488" opacity="0.88"/>
+  <path d="M 116 14 L 117 11.4 L 119.6 10.4 L 117 9.4 L 116 6.8 L 115 9.4 L 112.4 10.4 L 115 11.4 Z" fill="#0891B2" opacity="0.88"/>
+</svg>

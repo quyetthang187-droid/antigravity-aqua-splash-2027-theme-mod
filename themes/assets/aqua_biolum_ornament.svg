@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 38" fill="none">
+  <defs>
+    <linearGradient id="abWave" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.20"/>
+      <stop offset="38%" stop-color="#00F5E4" stop-opacity="0.96"/>
+      <stop offset="74%" stop-color="#C084FC" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#E0FFFD" stop-opacity="0.35"/>
+    </linearGradient>
+    <radialGradient id="abJelly" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#38F8EE"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </radialGradient>
+  </defs>
+  <path d="M 5 27 C 30 11, 56 12, 82 22 C 98 28, 114 23, 127 16" stroke="url(#abWave)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M 18 31 C 44 18, 68 18, 90 26 C 104 30, 115 28, 124 22" stroke="#C084FC" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.65"/>
+  <g transform="translate(94, 15)">
+    <path d="M -8 2 A 8 8 0 0 1 8 2 Z" fill="url(#abJelly)" opacity="0.94"/>
+    <path d="M -5 3 Q -6 9 -4 13 M 0 3 Q 1 10 -1 14 M 5 3 Q 6 9 4 13" stroke="#C084FC" stroke-width="1.05" stroke-linecap="round" opacity="0.85"/>
+  </g>
+  <circle cx="77" cy="14" r="2.1" fill="#38F8EE" opacity="0.88"/>
+  <circle cx="110" cy="12" r="1.5" fill="#C084FC" opacity="0.9"/>
+  <path d="M 22 22 L 23.3 18.7 L 26.6 17.4 L 23.3 16.1 L 22 12.8 L 20.7 16.1 L 17.4 17.4 L 20.7 18.7 Z" fill="#38F8EE" opacity="0.95"/>
+  <path d="M 54 15 L 55 12.5 L 57.5 11.5 L 55 10.5 L 54 8 L 53 10.5 L 50.5 11.5 L 53 12.5 Z" fill="#E0FFFD" opacity="0.9"/>
+</svg>

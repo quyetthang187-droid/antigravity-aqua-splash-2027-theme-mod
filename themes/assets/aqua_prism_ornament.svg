@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 38" fill="none">
+  <defs>
+    <linearGradient id="apArc" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#85CED1" stop-opacity="0.14"/>
+      <stop offset="35%" stop-color="#4CE8E0" stop-opacity="0.92"/>
+      <stop offset="72%" stop-color="#FFE39E" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#D8FDFB" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="apPrism" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#85CED1"/>
+      <stop offset="100%" stop-color="#FFE39E"/>
+    </linearGradient>
+  </defs>
+  <path d="M 6 27 Q 66 7 126 22" stroke="url(#apArc)" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M 18 31 Q 68 14 118 26" stroke="#85CED1" stroke-width="0.85" stroke-dasharray="3 3" opacity="0.58"/>
+  <g transform="translate(88, 17)">
+    <polygon points="0,-9 7,0 0,9 -7,0" fill="url(#apPrism)" opacity="0.92"/>
+    <polygon points="0,-9 7,0 0,0" fill="#FFFFFF" opacity="0.65"/>
+    <polygon points="0,9 -7,0 0,0" fill="#38F2E6" opacity="0.45"/>
+  </g>
+  <g transform="translate(48, 16)">
+    <polygon points="0,-5.5 4.2,0 0,5.5 -4.2,0" fill="#4CE8E0" opacity="0.85"/>
+    <polygon points="0,-5.5 4.2,0 0,0" fill="#FFFFFF" opacity="0.6"/>
+  </g>
+  <path d="M 22 22 L 23.3 18.7 L 26.6 17.4 L 23.3 16.1 L 22 12.8 L 20.7 16.1 L 17.4 17.4 L 20.7 18.7 Z" fill="#FFE39E" opacity="0.94"/>
+  <path d="M 114 15 L 115.1 12.2 L 117.9 11.1 L 115.1 10 L 114 7.2 L 112.9 10 L 110.1 11.1 L 112.9 12.2 Z" fill="#85CED1" opacity="0.95"/>
+  <circle cx="67" cy="12" r="1.3" fill="#FFFFFF" opacity="0.88"/>
+</svg>

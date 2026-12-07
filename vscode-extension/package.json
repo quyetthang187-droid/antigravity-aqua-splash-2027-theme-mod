@@ -1,0 +1,15 @@
+{
+  "name": "aqua-splash-theme",
+  "displayName": "Aqua Splash 2027 (PANTONE 14-4812)",
+  "description": "VS Code Color Theme chuẩn PANTONE 14-4812 Aqua Splash (#85CED1) — Deep & Light",
+  "version": "2.0.0",
+  "publisher": "local",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "Aqua Splash 2027 Deep", "uiTheme": "vs-dark", "path": "./themes/aqua-splash-dark-color-theme.json" },
+      { "label": "Aqua Splash 2027 Light", "uiTheme": "vs", "path": "./themes/aqua-splash-light-color-theme.json" }
+    ]
+  }
+}
