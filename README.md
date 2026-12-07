@@ -24,7 +24,7 @@ Ngoài ra bạn có thể chuyển sang tab **Video động** trong **Aqua Splas
 
 ---
 
-## Hướng dẫn cài đặt (tương tự `antigravity-custom-theme-mod`)
+## Hướng dẫn cài đặt 
 
 ### Cách nhanh nhất trên Windows: Launcher tương tác
 
