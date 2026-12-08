@@ -1691,9 +1691,10 @@
       : (bubbleTheme.innerBorder || '1px solid rgba(255, 255, 255, 0.06)');
 
     const isLight = Boolean(mainTheme.isLight);
-    const uiInk = mainTheme.uiTextColor || (isLight ? '#0f172a' : 'rgba(248, 250, 252, 0.96)');
-    const uiMutedInk = mainTheme.uiMutedColor || (isLight ? '#334155' : 'rgba(241, 245, 249, 0.92)');
-    const uiShadow = isLight ? 'none' : '0 1px 4px rgba(0, 0, 0, 0.92), 0 0 8px rgba(0, 0, 0, 0.68)';
+    const uiInk = mainTheme.uiTextColor || (isLight ? '#042830' : '#f4fffe');
+    const uiMutedInk = mainTheme.uiMutedColor || (isLight ? '#134e58' : '#d2f4f7');
+    const uiShadow = isLight ? '0 1px 1px rgba(255, 255, 255, 0.55)' : '0 1px 4px rgba(0, 10, 18, 0.92), 0 0 8px rgba(0, 10, 18, 0.60)';
+    const denseBg = mainTheme.denseBg || (isLight ? 'rgba(242, 253, 252, 0.84)' : 'rgba(2, 22, 34, 0.74)');
     const pillBg = mainTheme.pillBg || (isLight ? 'rgba(255, 255, 255, 0.78)' : 'rgba(6, 11, 24, 0.78)');
     const pillHoverBg = mainTheme.pillHoverBg || (isLight ? 'rgba(255, 255, 255, 0.94)' : 'rgba(10, 18, 38, 0.92)');
     const pillText = mainTheme.pillTextColor || (isLight ? '#0f172a' : '#f8fafc');
@@ -1754,18 +1755,78 @@
       ` : ''}
     `;
 
-    const sidebarEnhanceCss = (mainTheme.sidebarEnhanceText || isLight) ? `
-      .agy-shell .bg-sidebar a,
-      .agy-shell .bg-sidebar span,
-      .agy-shell .bg-sidebar button {
-        color: ${isLight ? uiInk : 'inherit'};
-        text-shadow: ${isLight ? 'none' : '0 1px 3px rgba(0, 0, 0, 0.88)'};
+    const sidebarEnhanceCss = `
+      /* High-contrast top menu bar (Antigravity / Workspace / View / Window & toolbar icons) */
+      .agy-shell > div:first-of-type,
+      .agy-shell > div:first-of-type :is(button, span, a, div, svg) {
+        color: ${uiInk} !important;
+        text-shadow: ${uiShadow};
       }
-      .agy-shell .bg-sidebar .text-muted-foreground,
-      .agy-shell .bg-sidebar .text-secondary-foreground {
+      .agy-shell > div:first-of-type :is(button, a):hover {
+        background: ${sidebarHoverBg} !important;
+      }
+
+      /* High-contrast sidebar text, muted labels (Idle, timestamps) & icons */
+      .agy-shell .bg-sidebar,
+      .agy-shell .bg-sidebar :is(a, span, button, p, div) {
+        color: ${uiInk};
+        text-shadow: ${isLight ? 'none' : '0 1px 3px rgba(0, 10, 18, 0.90)'};
+      }
+      .agy-shell .bg-sidebar :is(.text-muted-foreground, .text-secondary-foreground, [class*="text-muted"], [class*="text-zinc-"], [class*="text-neutral-"], [class*="text-gray-"], [class*="text-slate-"]) {
         color: ${uiMutedInk} !important;
       }
-    ` : '';
+      .agy-shell .bg-sidebar svg {
+        color: ${uiInk};
+      }
+
+      /* Global high-contrast readability across main workspace (muted descriptions, subtitles & action icons) */
+      .agy-shell :is([data-main-content-body="true"], [data-agy-dense-view="1"]) :is(h1, h2, h3, h4, strong, label):not(.surface-composer *):not(#agy-custom-theme-modal-backdrop *) {
+        color: ${uiInk} !important;
+        text-shadow: ${uiShadow};
+      }
+      .agy-shell :is([data-main-content-body="true"], [data-agy-dense-view="1"]) :is(.text-muted-foreground, .text-secondary-foreground, [class*="text-muted"], [class*="text-zinc-"], [class*="text-neutral-"], [class*="text-gray-"], [class*="text-slate-"]):not(.surface-composer *):not(#agy-custom-theme-modal-backdrop *) {
+        color: ${uiMutedInk} !important;
+        text-shadow: ${isLight ? 'none' : '0 1px 4px rgba(0, 10, 18, 0.92)'};
+      }
+
+      /* Dense non-chat views (Plugins / Customizations / Automations): frosted crystal reading backdrop so every card, subtitle & + button is crisp and effortless to use */
+      body:not([data-has-browser-hole="true"]) .agy-shell [data-agy-dense-view="1"] {
+        background: ${denseBg} !important;
+        color: ${uiInk} !important;
+      }
+      .agy-shell [data-agy-dense-view="1"] :is(p, span, div, li, a, button) {
+        text-shadow: ${isLight ? 'none' : '0 1px 3px rgba(0, 10, 18, 0.78)'};
+      }
+      .agy-shell [data-agy-dense-view="1"] :is(input:not([type="checkbox"]):not([type="range"]), textarea) {
+        background: ${isLight ? 'rgba(255, 255, 255, 0.92)' : 'rgba(2, 18, 28, 0.84)'} !important;
+        color: ${uiInk} !important;
+        border-color: ${mainTheme.borderColor} !important;
+      }
+      .agy-shell [data-agy-dense-view="1"] :is(input, textarea)::placeholder {
+        color: ${uiMutedInk} !important;
+        opacity: 0.88 !important;
+      }
+      .agy-shell [data-agy-dense-view="1"] button:not(.agy-button-custom) {
+        color: ${uiInk} !important;
+      }
+      .agy-shell [data-agy-dense-view="1"] button:not(.agy-button-custom):hover {
+        background: ${isLight ? 'rgba(13, 148, 136, 0.16)' : 'rgba(56, 248, 238, 0.18)'} !important;
+      }
+      .agy-shell [data-agy-dense-view="1"] svg {
+        opacity: 0.96;
+      }
+
+      /* Chat empty-screen quick action links: crisp readability over vibrant ocean without dimming the whole background */
+      .agy-shell [data-main-content-body="true"]:not([data-agy-dense-view="1"]) button:not(.agy-button-custom):not([data-testid]):not(.surface-composer *) {
+        color: ${uiInk};
+        text-shadow: ${uiShadow};
+        border-radius: 10px;
+        transition: background-color 0.15s ease;
+      }
+      .agy-shell [data-main-content-body="true"]:not([data-agy-dense-view="1"]) button:not(.agy-button-custom):not([data-testid]):not(.surface-composer *):hover {
+        background: ${isLight ? 'rgba(255, 255, 255, 0.65)' : 'rgba(2, 24, 36, 0.56)'} !important;
+      }
+    `;
 
     const aiCardCss = mainTheme.aiCardBg ? `
       /* Translucent reading card for AI responses (zero live backdrop-filter for max 120fps scroll) */
@@ -2529,6 +2590,9 @@
     document.querySelectorAll('[data-agy-native-greeting]').forEach((el) => {
       el.removeAttribute('data-agy-native-greeting');
     });
+    document.querySelectorAll('[data-agy-dense-view]').forEach((el) => {
+      delete el.dataset.agyDenseView;
+    });
     const shell = findActiveShell();
     if (shell) {
       shell.classList.remove('agy-revealing', 'agy-ai-working');
@@ -2598,7 +2662,23 @@
     }
     if (!anchorSpan) return;
 
-    const row = anchorSpan.closest('a, button, div[role="button"], .group\\/headerbtn') || anchorSpan.parentElement;
+    let row = anchorSpan.closest('a, button, div[role="button"], .group\\/headerbtn') || anchorSpan.parentElement;
+    if (!row || !row.parentNode) return;
+
+    // Walk up out of horizontal flex wrappers (e.g. Plugins row wrapper) so Custom theme sits cleanly on its OWN vertical row!
+    let guard = 0;
+    while (row && row.parentElement && guard < 6) {
+      const p = row.parentElement;
+      if (p.matches('[data-testid="sidebar-navigation-items"], aside, nav, .bg-sidebar')) break;
+      const cs = getComputedStyle(p);
+      const isHorizontalFlex = cs.display.includes('flex') && cs.flexDirection.startsWith('row');
+      if (isHorizontalFlex) {
+        row = p;
+        guard++;
+      } else {
+        break;
+      }
+    }
     if (!row || !row.parentNode) return;
 
     const btn = document.createElement('button');
@@ -2606,7 +2686,7 @@
     btn.type = 'button';
     btn.title = 'Mở Aqua Splash 2027 Studio (Ctrl+Shift+T)';
     btn.className = 'w-full flex items-center gap-2.5 px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground rounded-lg transition-colors cursor-pointer select-none';
-    btn.style.cssText = 'text-align: left;';
+    btn.style.cssText = 'text-align: left; width: 100%; display: flex; align-items: center;';
     const curSt = getState();
     const soundActive = curSt.ambientSound && curSt.ambientSound !== 'off';
     btn.innerHTML = `
@@ -3050,6 +3130,31 @@
     }, 450);
   }
 
+  function syncDenseViewState() {
+    const shell = findActiveShell();
+    if (!shell) return;
+    let targets = Array.from(shell.querySelectorAll('[data-main-content-body="true"]'));
+    if (targets.length === 0) {
+      const split = shell.querySelector('[data-testid="sidebar-split"]');
+      if (split && split.children.length > 1) {
+        targets = [split.children[1]];
+      }
+    }
+    shell.querySelectorAll('[data-agy-dense-view]').forEach((el) => {
+      if (!targets.includes(el)) delete el.dataset.agyDenseView;
+    });
+    for (let i = 0; i < targets.length; i++) {
+      const body = targets[i];
+      const hasHole = Boolean(body.querySelector('[data-browser-hole]:not([data-browser-hole="false"])'));
+      const isChatLike = Boolean(body.querySelector('.surface-composer, [data-testid="agent-response"], .agy-user-bubble-frame'));
+      if (isChatLike || hasHole) {
+        if (body.dataset.agyDenseView) delete body.dataset.agyDenseView;
+      } else if (body.children.length > 0) {
+        if (body.dataset.agyDenseView !== '1') body.dataset.agyDenseView = '1';
+      }
+    }
+  }
+
   function tick(forceMetrics = false) {
     const activeShell = findActiveShell();
     if (activeShell) {
@@ -3062,6 +3167,7 @@
     injectSettingsModalButton();
     hookSidebarScroll();
     hookShellMetrics(forceMetrics);
+    syncDenseViewState();
     syncMarkdownTableWrappers();
     syncEmptyGreeting();
     syncTaskCompletionVoice();

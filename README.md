@@ -4,6 +4,18 @@ Trình tùy biến giao diện **Aqua Splash — PANTONE 14-4812 (`#85CED1`, Col
 
 ---
 
+## Điểm nâng cấp so với bản `aqua-splash.zip` cũ
+
+| Vấn đề ở bản `aqua-splash.zip` cũ | Giải pháp ở bản Aqua Splash 2027 Rust Edition |
+| :--- | :--- |
+| Chèn `#aqua-splash-root` ở `z-index: 2147483000` + `mix-blend-mode` **đè lên toàn bộ tác vụ, chữ & nút** | Nền artwork + hiệu ứng gợn nước GPU (`#agy-aqua-fx`) nằm hoàn toàn ở **`z-index: 0` phía sau UI**; thẻ trả lời AI, chat bubble, composer, sidebar & task nằm phía trên (`z-index: 1–3`) với độ tương phản sắc nét |
+| Chạy vòng lặp JS `putImageData` từng pixel trên CPU gây giật, nóng máy | **0 vòng lặp CPU**, **0 `:has()`**, **0 live `backdrop-filter: blur(...)`**; dùng kính mờ pre-bake trên canvas offscreen + chuyển động CSS GPU (`transform`/`opacity`) tự dừng khi ẩn cửa sổ (`document.hidden`) |
+| Che mất khung Split Browser khi mở webview bên phải | Cắt lỗ chính xác (`data-has-browser-hole` + `evenodd` `clip-path`) giữ trình duyệt nhúng sắc nét 100% |
+| Phải sửa shortcut thủ công `--remote-debugging-port=9222`, cần Node >= 22 và giữ cửa sổ terminal chạy | **Cài 1 chạm qua `agy-theme.bat` / `scripts/install-win.ps1`**: tự biên dịch/chạy binary Rust native (`agy-theme.exe` + `agy-theme-daemon.exe`, ~1.6 MB RAM), tự gắn cờ CDP vào shortcut, tự đăng ký Windows Task Scheduler chạy ngầm không cửa sổ console |
+| Không có giao diện chỉnh trực tiếp | Có nút **Custom theme** ngay trên thanh bên trái để mở **Aqua Splash 2027 Studio**: đổi 4 preset, chỉnh Dim/Blur, bật/tắt gợn nước Aqua, đổi viền khung nhập liệu, avatar User/Agent, tải ảnh tĩnh hoặc video `.mp4`/`.webm` động, câu chào custom, voice báo xong tác vụ |
+
+---
+
 ## Bộ 6 Preset PANTONE 14-4812 Aqua Splash (`#85CED1`) đi kèm
 
 1. **Aqua Splash 2027** *(Mặc định)* — Đầm pha lê sunlit lagoon rực rỡ với tia sáng caustic chuẩn PANTONE 14-4812 (`#85CED1`) + Electric Aqua (`#00F5E4`), bong bóng nước trong suốt & kính mờ sapphire sắc nét.
@@ -24,7 +36,7 @@ Ngoài ra bạn có thể chuyển sang tab **Video động** trong **Aqua Splas
 
 ---
 
-## Hướng dẫn cài đặt 
+## Hướng dẫn cài đặt (tương tự `antigravity-custom-theme-mod`)
 
 ### Cách nhanh nhất trên Windows: Launcher tương tác
 

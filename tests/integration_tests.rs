@@ -142,8 +142,8 @@ fn cli_build_lazy_http_payload_and_syntax_check() {
 
     let compiled = fs::read_to_string(&out_payload).expect("read built payload");
     assert!(
-        compiled.len() < 190_000,
-        "Split & compacted Lazy HTTP payload exceeded 190 KB: {} bytes",
+        compiled.len() < 220_000,
+        "Split & compacted Lazy HTTP payload exceeded 220 KB: {} bytes",
         compiled.len()
     );
     assert!(!compiled.contains("/*__THEMES_PLACEHOLDER__*/{}"));

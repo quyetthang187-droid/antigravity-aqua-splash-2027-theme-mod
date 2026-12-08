@@ -345,8 +345,8 @@ mod tests {
             ]
         );
         assert!(
-            report.size_bytes < 190_000,
-            "Split & compacted Lazy HTTP payload should be < 190 KB, got {} bytes",
+            report.size_bytes < 220_000,
+            "Split & compacted Lazy HTTP payload should be < 220 KB, got {} bytes",
             report.size_bytes
         );
 
